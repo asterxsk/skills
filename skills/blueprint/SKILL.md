@@ -13,6 +13,12 @@ Group independent questions into a short intake using the harness's native quest
 
 Wait for actual answers. Follow up only when an unresolved choice could materially change the build. Record the agreed outcome, observable acceptance criteria, must-haves, references, target, and material assumptions in the project's markdown plan file, or `docs/plans/<topic>-blueprint.md`. Deliver plans by path only. On resuming, read this record and the latest user feedback.
 
+## Keep the environment local
+
+Put everything the build needs inside the current working directory: project dependencies, installed packages, vendored crates, virtual environments, generated files, downloaded assets, scratch scripts, and captured evidence. Assume the project folder may be copied, archived, or deleted as one unit, so nothing the result depends on belongs outside it.
+
+Reuse before you install. If a tool, runtime, SDK, emulator, device, service, or dataset is already installed elsewhere on the machine, use that installation in place. Never copy a shared toolchain into the project and never install a project-only dependency globally. Per-project packages stay in the cwd; a shared toolchain or emulator stays where it already is. Check what exists before installing anything, and install at the narrowest scope that works. Record the path and command used for any tool that lives outside the cwd, and state that dependency in the handoff.
+
 ## Build the agreed result
 
 Start implementation as soon as the answers settle the brief. Ask for confirmation only if your interpretation still needs a decision. Honor a request to pause, plan only, or explore prototypes first. For requested alternatives, agree on the count, show comparable runnable or viewable versions, and carry the chosen revision into the build when implementation is in scope.

@@ -103,8 +103,10 @@ A fresh critic inspects each revision against your brief and references. The age
 the gaps and repeats until the score reaches your target and the required behavior is verified.
 You can also ask to compare prototypes first.
 
-Plans and long documents stay in markdown files. Blueprint works on its own; Lucent can guide
-the interface implementation and poise can make the finishing pass when available.
+Plans and long documents stay in markdown files. The build keeps its own files in the working
+directory and reuses any toolchain, emulator, or service already installed elsewhere instead of
+duplicating it. Blueprint works on its own; Lucent can guide the interface implementation and
+poise can make the finishing pass when available.
 
 ```bash
 npx skills add asterxsk/veylith --skill blueprint -g
