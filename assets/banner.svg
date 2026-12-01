@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Veylith — principles for better work">
-  <title>Veylith</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400" role="img" aria-label="Skills — principles for better work">
+  <title>Skills</title>
   <defs>
     <style>
       .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif; font-style: italic; }
@@ -21,7 +21,7 @@
 
   <text x="180" y="121" class="serif" font-size="17" fill="#A1A1AA">Skills for agents</text>
 
-  <text x="180" y="216" class="sans" font-size="86" font-weight="600" letter-spacing="-2.6" fill="#F5F5F4">Veylith</text>
+  <text x="180" y="216" class="sans" font-size="86" font-weight="600" letter-spacing="-2.6" fill="#F5F5F4">Skills</text>
 
   <rect x="180" y="242" width="240" height="1" fill="#FFFFFF" fill-opacity="0.16"/>
 

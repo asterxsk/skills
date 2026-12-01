@@ -173,8 +173,8 @@ Office makes the artifact. These skills make it good, or take the part Office do
 
 | The work is | The skill |
 |---|---|
-| A polished deck, poster or document layout | `poise` |
-| Interface or website design, not the document | `lucent` |
+| Visual polish for a deck, poster or document | `design`'s shared visual principles; Office owns the file |
+| Interface or website design, not the document | `design` |
 | A chart that has to be honest and readable | `dataviz` |
 | An illustration as clean SVG, outside a vector app | `hairline-create` |
 | A video built from HTML, or a live slideshow | `hyperframes`, `slideshow` |

@@ -9,4 +9,13 @@ The user is already away. Continue the agreed task from where you are, using the
 
 If a step genuinely needs the user's input or permission, set it aside, finish the independent work, and mention what remains when you hand back.
 
-For choices the user might want to change, append one plain-language bullet each to `decisions.md` in the working directory. Describe what the user will notice. Skip routine implementation details. Create the file only when there is a choice worth recording.
+Maintain `decisions.md` in the working directory yourself. Autopilot works on its own and needs no companion skill to write or read these notes. Create the file only when there is a major decision worth recording.
+
+Record only broad choices that affect what the user gets, the scope, or the overall approach, such as choosing a Rust desktop app over Electron to meet speed and memory goals. Skip variable names, refactors, routine framework or library choices, and other implementation details.
+
+Give each decision a short title and one or two simple sentences saying what was chosen and why it matters to the user. Keep each entry within three to five short lines, including its title; fewer lines are fine. Avoid technical explanations, review checklists, and activity logs. Update an existing entry when its decision changes instead of accumulating duplicates.
+
+```markdown
+## Desktop app approach
+Use Rust instead of Electron to meet the agreed speed and memory goals.
+```

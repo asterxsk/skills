@@ -149,7 +149,7 @@ Two facts shape everything below:
 
 - **Server** `figcraft` · **CLI** `figcraft-cli` · **file** `.figcraft`
 - Same command/`execute`/`batch` pattern; for web and app interface design specifically
-- For building the interface itself in code, this is not the tool — that is `lucent` and the
+- For building the interface itself in code, this is not the tool — that is `design` and the
   project's own stack. FigCraft is for design files and prototypes
 
 ### CADCraft — CAD and drafting

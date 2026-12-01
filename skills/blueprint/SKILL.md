@@ -21,6 +21,10 @@ Reuse before you install. If a tool, runtime, SDK, emulator, device, service, or
 
 ## Build the agreed result
 
+For app or website interfaces, use `design` when available for system selection, implementation,
+and visual review. Pass it the agreed brief so it does not repeat intake. Blueprint still owns
+the acceptance criteria and independent scoring loop; `design` is not a required dependency.
+
 Start implementation as soon as the answers settle the brief. Ask for confirmation only if your interpretation still needs a decision. Honor a request to pause, plan only, or explore prototypes first. For requested alternatives, agree on the count, show comparable runnable or viewable versions, and carry the chosen revision into the build when implementation is in scope.
 
 Build the full agreed scope in the project's normal environment. For large separable changes, use local feature worktrees when appropriate and integrate their changes before scoring. For code changes, use a review subagent and a fixer for actionable findings when delegation is available and permitted. Otherwise review and fix locally. Run the relevant checks and exercise the result through its normal entry point. Capture evidence of the **current revision** that a critic can inspect, such as a rendered export, screens at the requested size, or repeatable behavior with observed results.

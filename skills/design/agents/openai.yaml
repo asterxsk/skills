@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design"
+  short_description: "Discuss, build, and refine a usable interface"
+  default_prompt: "Use $design to discuss what I want to make, recommend a suitable design system, and build and review the interface."

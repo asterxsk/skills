@@ -1,6 +1,6 @@
-<img src="assets/banner.svg" alt="Veylith — principles for better work" width="100%">
+<img src="assets/banner.svg" alt="Skills — principles for better work" width="100%">
 
-# Veylith
+# Skills
 
 **Skills built on one premise: get the most out of what is already there.** Each skill takes a
 single discipline seriously, writes down the rules that discipline actually has, and refuses to
@@ -8,7 +8,7 @@ stretch them over work they were never meant for.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-18181B)](LICENSE)
 [![Install: npx skills](https://img.shields.io/badge/install-npx%20skills-18181B)](https://skills.sh)
-[![Skills: 8](https://img.shields.io/badge/skills-8-18181B)](skills)
+[![Skills: 5](https://img.shields.io/badge/skills-5-18181B)](skills)
 
 The ideas that hold across the collection:
 
@@ -30,11 +30,8 @@ No setup script, no bundle, no companion skill that arrives uninvited.
 |---|---|---|
 | **[autopilot](skills/autopilot/SKILL.md)** | Unattended work | Continues the current task while you are away, including any subagents already called for. |
 | **[blueprint](skills/blueprint/SKILL.md)** | Discovery and implementation | Asks what to build, implements the agreed brief, and revises it with a fresh critic each round until it meets the user's target. |
-| **[decision-review](skills/decision-review/SKILL.md)** | Decision summary | Shows the choices the agent made in a short numbered list. |
+| **[design](skills/design/SKILL.md)** | Product design | Discusses the product, recommends a suitable design system, builds and reviews the interface, and optionally makes a custom Rust installer. |
 | **[handoff](skills/handoff/SKILL.md)** | Continuity | Replaces `HANDOFF.md` in the current directory with concise user-message summaries, completed work, every changed file, verification, and next steps. |
-| **[installer](skills/installer/SKILL.md)** | Shipping | Builds a custom one-click Windows installer with a generated, in-brand animated splash, a portable zip and delta updates, from one release script. |
-| **[lucent](skills/lucent/SKILL.md)** | Clarity and precision | Any creative or interface work — any app, website, product, or anything else. Turns a vague brief into a finished design: direction, design system, fundamentals, any effect that earns its place, and the audit. |
-| **[poise](skills/poise/SKILL.md)** | Composure and control | Any review of design work, your own or existing. Makes output look confident without trying to look sophisticated — removes generic AI-looking habits and settles hierarchy, spacing, type, and motion across web, print, decks, and video. |
 | **[office](skills/office/SKILL.md)** | Production | Makes real documents, decks, sheets, PDFs, images, vectors, video, motion graphics and audio in the ArtCraft app suite, one code-mode call at a time, and asks before installing an app that is missing. |
 
 More skills are landing. Each is a folder with a `SKILL.md`, installable on its own.
@@ -47,20 +44,17 @@ Built on the [skills](https://skills.sh) CLI from
 [vercel-labs/skills](https://github.com/vercel-labs/skills). **Node 22.20+ required.**
 
 ```bash
-npx skills add asterxsk/veylith --skill autopilot -g
-npx skills add asterxsk/veylith --skill blueprint -g
-npx skills add asterxsk/veylith --skill decision-review -g
-npx skills add asterxsk/veylith --skill handoff -g
-npx skills add asterxsk/veylith --skill installer -g
-npx skills add asterxsk/veylith --skill lucent -g
-npx skills add asterxsk/veylith --skill office -g
-npx skills add asterxsk/veylith --skill poise -g
+npx skills add asterxsk/skills --skill autopilot -g
+npx skills add asterxsk/skills --skill blueprint -g
+npx skills add asterxsk/skills --skill design -g
+npx skills add asterxsk/skills --skill handoff -g
+npx skills add asterxsk/skills --skill office -g
 ```
 
 Or install everything in the collection:
 
 ```bash
-npx skills add asterxsk/veylith -g
+npx skills add asterxsk/skills -g
 ```
 
 Drop `-g` to install into the current project instead of your user directory, and `-a
@@ -69,28 +63,18 @@ claude-code` (or `-a cursor`, and so on) to target one agent. Restart the agent 
 A skill is just a folder with a `SKILL.md` in it, so cloning works too:
 
 ```bash
-git clone --depth 1 https://github.com/asterxsk/veylith /tmp/veylith
-cp -r /tmp/veylith/skills/lucent ~/.claude/skills/lucent
+git clone --depth 1 https://github.com/asterxsk/skills /tmp/agent-skills
+cp -r /tmp/agent-skills/skills/design ~/.claude/skills/design
 ```
 
 ---
 
 ## Autopilot
 
-Invoke Autopilot when you step away. The agent continues the agreed work, including reviews and subagents, and leaves one short bullet per choice you might want to revisit.
+Invoke Autopilot when you step away. The agent continues the agreed work, including reviews and subagents, and maintains a small `decisions.md` file itself. Only major choices are recorded, each with a title and a simple explanation in at most three to five short lines. Routine implementation details are skipped. Autopilot needs no companion skill.
 
 ```bash
-npx skills add asterxsk/veylith --skill autopilot -g
-```
-
----
-
-## Decision Review
-
-When you return, Decision Review lists the choices the agent made in plain words. Ask about an item by number if you want the reasoning or a change.
-
-```bash
-npx skills add asterxsk/veylith --skill decision-review -g
+npx skills add asterxsk/skills --skill autopilot -g
 ```
 
 ---
@@ -105,11 +89,11 @@ You can also ask to compare prototypes first.
 
 Plans and long documents stay in markdown files. The build keeps its own files in the working
 directory and reuses any toolchain, emulator, or service already installed elsewhere instead of
-duplicating it. Blueprint works on its own; Lucent can guide the interface implementation and
-poise can make the finishing pass when available.
+duplicating it. Blueprint works on its own; Design can handle the interface workflow and visual
+review when available, using the brief already agreed in Blueprint.
 
 ```bash
-npx skills add asterxsk/veylith --skill blueprint -g
+npx skills add asterxsk/skills --skill blueprint -g
 ```
 
 ---
@@ -125,139 +109,34 @@ Invoke `$handoff`, optionally with the next session's focus. It returns only the
 path; its Codex invocation policy remains explicit-only.
 
 ```bash
-npx skills add asterxsk/veylith --skill handoff -g
+npx skills add asterxsk/skills --skill handoff -g
 ```
 
 ---
 
-## Lucent
+## Design
 
-**A design skill for turning a vague brief into an interface that is easy to understand and built
-from the least it can be built from.**
+[design](skills/design/SKILL.md) takes an app or website from the initial discussion to a finished,
+usable interface. It establishes the users, main tasks, platform, and desired feeling, recommends
+a suitable design system, implements the agreed flow, then inspects and improves the result.
 
-Most design skills give an agent a look. Lucent gives it an order of operations and a budget.
-It reads the project before recommending anything, prefers the platform before a package, and
-treats "use what is already installed" as the default answer rather than the fallback.
+The visual rules apply throughout: readable typography, clear hierarchy, purposeful spacing,
+honest content, and usable states. It removes redundant eyebrows, decorative tracked capitals,
+tiny italic labels, and automatic three-card layouts while preserving useful labels and real
+collections. The finishing pass is built in.
 
-### The loop
+The selection guide stays small: reuse an existing system; consider Coss UI for clean React
+applications, Mantine without Tailwind, or daisyUI for compatible HTML and non-React projects.
+Native interfaces keep their platform conventions. Free components come through ordinary
+project-local tools, without a companion-skill or account setup step.
 
-```
-read the brief      →  three dials, a mode, a refusal list
-choose the substrate →  one design system, detected or chosen
-settle fundamentals →  hierarchy, spacing, type, colour, states
-add an effect       →  only if it survives one sentence
-audit once          →  one batched pass, then stop
-```
-
-Each step except the first, third, and last can be skipped with a stated reason. None can be
-skipped silently.
-
-### It is self-contained
-
-Direction, the design system, the fundamentals, the effects, and the audit all live in the skill.
-Nothing else has to be installed for it to work.
-
-| What Lucent owns | Reference |
-|---|---|
-| The three dials, the mode, and the patterns it refuses | [direction.md](skills/lucent/reference/direction.md) |
-| The seven core design systems, plus the enterprise ones for named brands | [design-systems.md](skills/lucent/reference/design-systems.md) |
-| Hierarchy, spacing, type, colour, layout, states, accessibility floor | [fundamentals.md](skills/lucent/reference/fundamentals.md) |
-| Which effect belongs where, and where every one of them is wrong | [usage-map.md](skills/lucent/reference/usage-map.md) |
-| The pre-flight and interface checklist | [audit.md](skills/lucent/reference/audit.md) |
-| Small labels: serif italic, sentence case, untracked — the one cross-medium rule | [labels.md](skills/lucent/reference/labels.md) |
-
-### Design systems
-
-Well-known, general-purpose systems only. Detected from `package.json` before anything is
-recommended, and exactly one per project.
-
-| System | Pick it when | Stack |
-|---|---|---|
-| **shadcn/ui** | You want to own the component source | React, Tailwind v4 |
-| **HeroUI** | Polished and accessible without owning it | React 19, Tailwind v4, React Aria |
-| **Mantine** | React without Tailwind, or a full kit | React, CSS modules |
-| **Base UI** · **Radix Primitives** | You are authoring the design system itself | React, unstyled |
-| **React Aria Components** | Accessibility is audited, not assumed | React, unstyled |
-| **daisyUI** | Not React, or no JS behaviour needed | Any, CSS only |
-
-Plus the named-brand systems for when the brand *is* the brief: Material UI, IBM Carbon, Fluent
-UI, GitHub Primer, React Spectrum, Shopify Polaris, Ant Design. Details, versions, licences, and
-exit costs in [design-systems.md](skills/lucent/reference/design-systems.md).
-
-### The effect layer
-
-Three technologies, each written as a rule sheet rather than a tutorial.
-
-| Need | Reference |
-|---|---|
-| Motion, scroll-linked reveals, parallax, and smooth scroll | [motion.md](skills/lucent/reference/motion.md) — Motion and Lenis |
-| Code-authored 3D, or a designer-supplied Spline scene | [three-d.md](skills/lucent/reference/three-d.md) — react-three-fiber and Spline |
-| Glass, liquid marks, animated gradient backgrounds | [surfaces.md](skills/lucent/reference/surfaces.md) |
-
-Before building any of them, check [ui-registries.md](skills/lucent/reference/ui-registries.md) —
-Cult UI, Kokonut UI, Skiper UI, Watermelon UI, and interior.dev ship free copy-paste versions of
-all three.
-When the *section* is undecided rather than the effect, [design-galleries.md](skills/lucent/reference/design-galleries.md)
-collects real shipped hero, navbar, CTA, footer, and pricing sections to calibrate against.
-
-### Illustrations and diagrams
-
-When the website needs an SVG illustration, an empty-state figure, or a conceptual diagram,
-Lucent can use **Hairline**: reuse a suitable premade figure or create one with `hairline-create`.
-The [Hairline reference](skills/lucent/reference/hairline.md) covers static SVG output and
-optional interaction. A still SVG needs no Hairline runtime; the skill stays an optional handoff.
-
-When the picture is of a product — an app in a hero, a feature card, a bento tile, or a short demo
-with a cursor — the [faux UI reference](skills/lucent/reference/faux-ui.md) covers how to frame,
-crop, restrain, and animate it so it reads as a product shot rather than a screenshot in a box.
-`stageshow` supplies the React kit and gold examples; the rules work without it.
-
-### What it hands off
-
-Lucent covers the interface. Everything else is a named handoff:
-
-| The brief is | The skill |
-|---|---|
-| An SVG illustration, isometric figure, or conceptual diagram | `hairline-create` |
-| A product mockup or animated app demo | [faux-ui.md](skills/lucent/reference/faux-ui.md) — by hand, or `stageshow` for the kit |
-| A document, spreadsheet, presentation, PDF, photo edit, vector logo, or audio file | `office` |
-| A video you will edit, or a motion graphic with keyframes | `office` — ask first: `hyperframes` or FilmCraft/EffectCraft |
-| A rendered video, HTML-built motion graphic, or live slideshow | `hyperframes` |
-| Music, SFX, voiceover, stock media | `media-use` |
-| A chart, graph, or dashboard metric | `dataviz` |
-| Android or iOS native screens | `android-native-dev`, `mobile-android-design` |
-| A polish pass on a finished artifact | `poise` |
-
-[office](skills/office/SKILL.md) is the default for real office files and creative media, except
-FigCraft and DesignCraft — those are skipped in favour of Figma or Pen.dev.
-
-The protocol, spelled out in [handoffs.md](skills/lucent/reference/handoffs.md):
-
-1. Detect whether the skill is already installed.
-2. Ask once, with the exact command and what it adds.
-3. Install only on approval — **one skill, never a pack**.
-4. Say if a restart is needed.
-5. If installing is impossible, state the limit and use the narrowest fallback that needs no new
-   dependency.
-
-Nothing in this repository installs anything else. That is the point.
-
----
-
-## poise
-
-[poise](skills/poise/SKILL.md) is the review pass over design work, your own or already built.
-It improves hierarchy, spacing, typography, graphics, and motion across websites, interfaces,
-PDFs, posters, decks, and videos. Use it to prune repetitive dividers, decorative uppercase
-monospace, clutter, and effects that compete with the message, while preserving the brief,
-brand, and meaningful character.
-
-It works on its own, with no libraries and no dependencies. When paired with Lucent, Lucent
-settles the fundamentals and builds; once the design is done, Lucent runs poise as a subagent for
-the finishing pass and checks the composed result.
+Only two references remain: [system selection](skills/design/references/systems.md), read when
+choosing a system, and [custom Rust installers](skills/design/references/rust-installer.md), read
+only after a Rust-app user asks for or accepts that option. Portable archives, updates, and
+publishing are included only when part of the shipping brief.
 
 ```bash
-npx skills add asterxsk/veylith --skill poise -g
+npx skills add asterxsk/skills --skill design -g
 ```
 
 ---
@@ -286,11 +165,11 @@ stdio server and says so when it does.
 
 The rules are the collection's rules. Locate the app that owns the artifact. Ask before installing
 anything that is missing, and name the exact command when you ask. Drive commands rather than
-pixels. Render the result before calling it finished. Hand judgement work — how the deck should
-feel, whether the chart is honest — to poise, dataviz or lucent.
+pixels. Render the result before calling it finished. Apply Design's shared visual principles for
+hierarchy and typography; use Design for interface work and dataviz for specialist chart judgement.
 
 ```bash
-npx skills add asterxsk/veylith --skill office -g
+npx skills add asterxsk/skills --skill office -g
 ```
 
 ---
@@ -299,45 +178,20 @@ npx skills add asterxsk/veylith --skill office -g
 
 ```
 skills/autopilot/
-├── SKILL.md                    preflight questions, unattended work, decisions.md
+├── SKILL.md                    unattended work, brief major decisions in decisions.md
 └── agents/openai.yaml          display name and default prompt
 skills/blueprint/
 ├── SKILL.md                    native questions, discovery, prototypes, and implementation
 └── agents/openai.yaml          display name and default prompt
-skills/decision-review/
-├── SKILL.md                    verify decisions.md, ask keep or change, apply, update
-└── agents/openai.yaml          display name and default prompt
 skills/handoff/
 ├── SKILL.md                    concise session handoff, replaced on each invocation
 └── agents/openai.yaml          display name, default prompt, and explicit invocation policy
-skills/installer/
-├── SKILL.md                    the shell, the one release script, the splash recipe, the rules
-└── agents/openai.yaml          display name and default prompt
-skills/lucent/
-├── SKILL.md                    the loop, the contracts, the handoff protocol
-└── reference/
-    ├── mediums.md              what is being made, and what that changes
-    ├── direction.md            three dials, mode, the refusal list
-    ├── design-systems.md       the seven core systems plus the named brands
-    ├── fundamentals.md         hierarchy, spacing, type, colour, states, a11y
-    ├── hairline.md             premade figures, custom illustrations, static SVG output
-    ├── faux-ui.md              product shots and demo animation: framing, restraint, motion
-    ├── usage-map.md            where each effect belongs, and where it does not
-    ├── motion.md               Motion and Lenis, and the scroll-ownership rule
-    ├── three-d.md              react-three-fiber and Spline
-    ├── surfaces.md             liquid glass, liquid logo, animated gradients
-    ├── labels.md               the one rule that does not change with the medium
-    ├── audit.md                the batched pre-flight and interface checklist
-    ├── handoffs.md             what to install, when, and how to ask
-    ├── design-references.md     the DESIGN.md catalogue and how the layers sequence
-    ├── design-galleries.md     hero, pricing, navbar, CTA, and footer galleries
-    └── ui-registries.md        Cult UI, Kokonut UI, Skiper UI, Watermelon UI, interior.dev
-skills/poise/
-├── SKILL.md                    standalone cleanup and pairing with Lucent
-├── agents/openai.yaml          display name and default prompt for non-Claude agents
+skills/design/
+├── SKILL.md                    discussion, system choice, build, and visual review
+├── agents/openai.yaml          display name and default prompt
 └── references/
-    ├── mediums.md              inspection and verification by medium
-    └── poster-calibration.md   concrete poster cleanup comparison
+    ├── systems.md             short selection guide, loaded when choosing a system
+    └── rust-installer.md      custom Rust installer, loaded only when requested
 skills/office/
 ├── SKILL.md                    the loop, code mode, and the install-consent rule
 ├── agents/openai.yaml          display name and default prompt
@@ -351,19 +205,13 @@ assets/                         banner and mark
 
 ## Credits
 
-Builds on the work of [`pmndrs/react-three-fiber`](https://github.com/pmndrs/react-three-fiber),
-[Spline](https://spline.design), [`motion`](https://motion.dev),
-[`darkroomengineering/lenis`](https://github.com/darkroomengineering/lenis),
-[`nolly-studio/cult-ui`](https://github.com/nolly-studio/cult-ui), [Kokonut UI](https://kokonutui.com),
-[Skiper UI](https://skiperui.com), [`WatermelonCorp`](https://github.com/WatermelonCorp),
-[`VoltAgent/awesome-design-md`](https://github.com/VoltAgent/awesome-design-md),
-[`lucasmarkes/hairline`](https://github.com/lucasmarkes/hairline),
-[`benjitaylor/skills`](https://github.com/benjitaylor/skills) (stageshow), the
-[ArtCraft](https://getartcraft.com) Crafting Apps and
-[`tmustier/code-mode-mcp`](https://github.com/tmustier/code-mode-mcp), and the
-[skills](https://github.com/vercel-labs/skills) CLI. The design systems documented in
-[design-systems.md](skills/lucent/reference/design-systems.md) belong to their own authors; this
-repository documents how to choose and use them well, and documents their free tiers only.
+Design references [Coss UI](https://coss.com/ui), [Mantine](https://mantine.dev),
+[daisyUI](https://daisyui.com), and the
+[Vercel Web Interface Guidelines](https://github.com/vercel-labs/web-interface-guidelines).
+Their components and documentation belong to their respective authors.
+Office uses the [ArtCraft](https://getartcraft.com) Crafting Apps and
+[`tmustier/code-mode-mcp`](https://github.com/tmustier/code-mode-mcp). Installation uses the
+[skills](https://github.com/vercel-labs/skills) CLI.
 
 ## License
 

@@ -1,4 +1,0 @@
-interface:
-  display_name: "Decision Review"
-  short_description: "List the choices made for me in plain words"
-  default_prompt: "Use $decision-review to show me a short numbered list of the choices you made. I will ask about any I want to discuss."

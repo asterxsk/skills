@@ -245,6 +245,6 @@ content is a document.
 print images 300 dpi at final size), and place them with `insert_picture` / `page_add_image`. Do not
 upscale a screenshot into print.
 
-When a chain crosses into judgement rather than production — how the deck should look, whether the
-chart is honest, whether the page has poise — hand off to `poise`, `dataviz` or `lucent` rather than
-doing it inside the app.
+For hierarchy, spacing, and typography, apply `design`'s shared visual principles while Office
+owns the native artifact. Use `design` for app or website interfaces and `dataviz` for specialist
+chart judgement.
